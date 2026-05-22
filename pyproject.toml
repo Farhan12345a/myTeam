@@ -1,0 +1,20 @@
+[project]
+name = "my_team"
+version = "0.1.0"
+description = "Multi-agent studio crew for boutique fitness membership software"
+authors = [{ name = "Farhan Shahbaz", email = "you@example.com" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "crewai[tools]>=0.108.0,<1.0.0",
+    "gradio>=5.22.0",
+]
+
+[project.scripts]
+my_team = "my_team.main:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

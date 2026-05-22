@@ -1,0 +1,45 @@
+blueprint_task:
+  description: >
+    Read the product brief and produce a detailed markdown design for the membership module.
+    Specify classes, methods, data held in memory, and validation rules.
+    Brief: {requirements}
+    IMPORTANT: Respond with markdown only—no code fences around Python.
+  expected_output: >
+    A markdown design document listing classes, methods, and behavior for the developer.
+  agent: studio_architect
+  output_file: deliverables/{module_name}_design.md
+
+implementation_task:
+  description: >
+    Implement the architect's design as a single Python module that fulfills the brief.
+    Brief: {requirements}
+  expected_output: >
+    Raw Python source only—no markdown wrappers, no triple-backtick fences.
+    The file must run as-is when saved to {module_name}.
+  agent: core_developer
+  context:
+    - blueprint_task
+  output_file: deliverables/{module_name}
+
+demo_task:
+  description: >
+    Create app.py in the same directory as {module_name} with a minimal Gradio UI
+    that imports and demonstrates {class_name}. Assume one demo user; keep controls simple.
+    Brief: {requirements}
+  expected_output: >
+    Raw Python for app.py only—import {class_name} from {module_name}, runnable in place.
+  agent: portal_designer
+  context:
+    - implementation_task
+  output_file: deliverables/app.py
+
+validation_task:
+  description: >
+    Write unit tests in test_{module_name} covering the implemented module, including edge cases
+    from the brief (capacity limits, invalid cancellations, tier limits).
+  expected_output: >
+    Raw Python test module only—pytest compatible, saved as test_{module_name}.
+  agent: validation_specialist
+  context:
+    - implementation_task
+  output_file: deliverables/test_{module_name}

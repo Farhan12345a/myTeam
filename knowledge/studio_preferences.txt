@@ -1,0 +1,3 @@
+Studio owner prefers clear, minimal Python modules.
+Target audience is boutique fitness members, not enterprise IT.
+Deliverables should be demo-ready with Gradio and pytest-friendly.
